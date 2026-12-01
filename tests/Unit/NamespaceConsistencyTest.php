@@ -397,7 +397,7 @@ final class NamespaceConsistencyTest extends TestCase
             'YahnisElsts',  // Plugin Update Checker
             'Spatie',       // Schema.org
             'SchemaOrg',    // Schema.org (alternate)
-            'phpseclib3',   // SFTP client
+            'phpseclib4',   // SFTP client
             'WebPExpress',  // WebP Express plugin
             // WordPress core globals (auto-imported by php-cs-fixer)
             'WP_Post',

@@ -12,6 +12,11 @@ updates:
     groups:
       composer-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # symfony 8 needs PHP >= 8.4.1, production runs 8.3 (see CLAUDE.md).
+      # Remove when the server moves to 8.4.
+      - dependency-name: 'symfony/*'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: npm
     directory: '/'

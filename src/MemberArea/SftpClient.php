@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace WordpressStarter\MemberArea;
 
-use phpseclib3\Net\SFTP;
+use phpseclib4\Exception\FileSystemException;
+use phpseclib4\Net\SFTP;
 use RuntimeException;
 use Throwable;
 use WordpressStarter\Providers\LogServiceProvider;
@@ -86,7 +87,15 @@ class SftpClient
 
         self::pinHostKey($currentHostKey, $host, $port);
 
-        if (!$sftp->login($username, $password)) {
+        // phpseclib 4 throws on most login failures instead of returning false;
+        // both outcomes surface as the same RuntimeException.
+        try {
+            $loggedIn = $sftp->login($username, $password);
+        } catch (Throwable) {
+            $loggedIn = false;
+        }
+
+        if (!$loggedIn) {
             throw new RuntimeException( // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
                 sprintf('SFTP authentication failed for %s:%d', $host, $port), // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
             );
@@ -155,13 +164,15 @@ class SftpClient
     public static function listFiles(SFTP $sftp, string $remotePath, array $allowedExtensions): array
     {
         $normalizedPath = rtrim($remotePath, '/') . '/';
-        $rawList = $sftp->nlist($normalizedPath);
 
-        if ($rawList === false) {
+        // phpseclib 4 throws when the listing fails (phpseclib 3 returned false).
+        try {
+            $rawList = $sftp->nlist($normalizedPath);
+        } catch (Throwable $e) {
             LogServiceProvider::warning('SFTP nlist failed', ['path' => $normalizedPath]);
             // Throw instead of returning []: an empty list would read as "all files gone"
             // and mark every synced entry unavailable. FolderSync records the error.
-            throw new RuntimeException('SFTP listing failed for ' . $normalizedPath); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+            throw new RuntimeException('SFTP listing failed for ' . $normalizedPath, 0, $e); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
         }
 
         $files = [];
@@ -178,7 +189,15 @@ class SftpClient
             }
 
             $filePath = $normalizedPath . $entry;
-            $stat = $sftp->stat($filePath);
+
+            // A file that vanished between nlist and stat is still listed,
+            // without mtime and size (phpseclib 4 throws, phpseclib 3 returned false).
+            try {
+                $stat = $sftp->stat($filePath);
+            } catch (FileSystemException) {
+                $stat = [];
+            }
+
             $mtime = isset($stat['mtime']) && is_int($stat['mtime']) ? $stat['mtime'] : null;
             $size = isset($stat['size']) ? (int) $stat['size'] : 0;
 

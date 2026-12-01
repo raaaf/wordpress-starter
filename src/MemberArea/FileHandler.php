@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace WordpressStarter\MemberArea;
 
 use InvalidArgumentException;
+use phpseclib4\Exception\FileSystemException;
 use RuntimeException;
 use Throwable;
+use WordpressStarter\Providers\LogServiceProvider;
 use WordpressStarter\RateLimiter;
 
 class FileHandler
@@ -149,11 +151,14 @@ class FileHandler
         try {
             $sftp = SftpClient::connect($host, $port, $username, $password);
             $stat = $sftp->stat($remotePath);
+        } catch (FileSystemException) {
+            // phpseclib 4 throws for a missing remote file (phpseclib 3 returned false).
+            wp_send_json_error(['message' => __('Datei nicht verfügbar.', 'wp-starter')], 404);
         } catch (Throwable) {
             wp_send_json_error(['message' => __('Datei konnte nicht abgerufen werden.', 'wp-starter')], 502);
         }
 
-        if (!is_array($stat) || !isset($stat['size'])) {
+        if (!isset($stat['size'])) {
             wp_send_json_error(['message' => __('Datei nicht verfügbar.', 'wp-starter')], 404);
         }
 
@@ -165,10 +170,16 @@ class FileHandler
         // Stream chunk-by-chunk via phpseclib's callback overload of get() instead of
         // buffering the whole remote file into a PHP string first, which would hold
         // the entire file in memory for the duration of the request.
-        $sftp->get($remotePath, static function (string $chunk): void {
-            echo $chunk; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            flush();
-        });
+        // Headers are already sent, so a transfer that breaks midway (phpseclib 4
+        // throws, phpseclib 3 returned false) can only be logged.
+        try {
+            $sftp->get($remotePath, static function (string $chunk): void {
+                echo $chunk; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                flush();
+            });
+        } catch (Throwable $e) {
+            LogServiceProvider::warning('SFTP download aborted', ['message' => $e->getMessage()]);
+        }
 
         exit;
     }
