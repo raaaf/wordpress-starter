@@ -1,3 +1,9 @@
+## [2.55.4](https://github.com/raaaf/wordpress-starter/compare/v2.55.3...v2.55.4) (2026-12-01)
+
+### Bug Fixes
+
+- **deps:** upgrade plugin-update-checker 6 and phpseclib 4, ignore symfony majors ([#77](https://github.com/raaaf/wordpress-starter/issues/77)) ([4c34f3d](https://github.com/raaaf/wordpress-starter/commit/4c34f3d88a234f83e067a28ac5a689ba02575a19))
+
 ## [2.55.3](https://github.com/raaaf/wordpress-starter/compare/v2.55.2...v2.55.3) (2026-11-26)
 
 ### Bug Fixes
