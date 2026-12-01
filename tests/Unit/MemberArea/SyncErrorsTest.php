@@ -6,7 +6,8 @@ namespace Tests\Unit\MemberArea;
 
 use RuntimeException;
 use Tests\Support\TestCase;
-use phpseclib3\Net\SFTP;
+use phpseclib4\Exception\FileSystemException;
+use phpseclib4\Net\SFTP;
 use WordpressStarter\MemberArea\FolderSync;
 use WordpressStarter\MemberArea\SftpClient;
 use WordpressStarter\ThemeContext;
@@ -65,9 +66,9 @@ final class SyncErrorsTest extends TestCase
             {
             }
 
-            public function nlist($dir = '.', $recursive = false)
+            public function nlist(string $dir = '.', bool $recursive = false): array
             {
-                return false;
+                throw new FileSystemException('No such file');
             }
         };
 
@@ -92,9 +93,9 @@ final class SyncErrorsTest extends TestCase
             {
             }
 
-            public function nlist($dir = '.', $recursive = false)
+            public function nlist(string $dir = '.', bool $recursive = false): array
             {
-                return false;
+                throw new FileSystemException('No such file');
             }
         };
 

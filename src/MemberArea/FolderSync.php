@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace WordpressStarter\MemberArea;
 
-use phpseclib3\Net\SFTP;
+use phpseclib4\Net\SFTP;
 use Throwable;
 use WordpressStarter\Providers\LogServiceProvider;
 use WordpressStarter\ThemeContext;
@@ -465,7 +465,8 @@ class FolderSync
     ): void {
         try {
             $available = SftpClient::fileExists($sftp, $remotePath);
-            $stat = $sftp->stat($remotePath);
+            // phpseclib 4 throws on stat() of a missing file, so only stat what exists.
+            $stat = $available ? $sftp->stat($remotePath) : [];
             $mtime = isset($stat['mtime']) && is_int($stat['mtime']) ? $stat['mtime'] : null;
         } catch (Throwable $e) {
             $available = false;

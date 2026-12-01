@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace WordpressStarter\Providers;
 
 use WP_Error;
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 /**
  * Handles automatic theme updates from GitHub releases.
