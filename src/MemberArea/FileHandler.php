@@ -158,7 +158,7 @@ class FileHandler
             wp_send_json_error(['message' => __('Datei konnte nicht abgerufen werden.', 'wp-starter')], 502);
         }
 
-        if (!is_array($stat) || !isset($stat['size'])) {
+        if (!isset($stat['size'])) {
             wp_send_json_error(['message' => __('Datei nicht verfügbar.', 'wp-starter')], 404);
         }
 
