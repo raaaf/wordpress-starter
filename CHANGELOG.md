@@ -1,3 +1,9 @@
+## [2.56.1](https://github.com/raaaf/wordpress-starter/compare/v2.56.0...v2.56.1) (2026-12-02)
+
+### Bug Fixes
+
+- **deps:** update composer minor-patch group and wordpress-seo 29.0 ([3e5cc0a](https://github.com/raaaf/wordpress-starter/commit/3e5cc0afe39e3c2aaa3f583ac851d9b8e840f8cf))
+
 # [2.56.0](https://github.com/raaaf/wordpress-starter/compare/v2.55.4...v2.56.0) (2026-12-02)
 
 ### Bug Fixes
