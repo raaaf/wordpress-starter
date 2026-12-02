@@ -153,6 +153,7 @@ class SeoServiceProvider extends ServiceProvider
      * 404 pages: noindex, follow (broken URLs should not be indexed)
      * Password-protected pages: noindex, nofollow (only the gate is public)
      * Styleguide page: noindex, nofollow (internal reference, not content)
+     * Pages with the "page_noindex" setting: noindex (campaign pages)
      */
     private function addRobotsOverrides(): void
     {
@@ -164,6 +165,21 @@ class SeoServiceProvider extends ServiceProvider
         // some versions, so without this the styleguide/password overrides
         // above are silently overridden back to indexable when Yoast is active.
         if (YoastSeoConfigurator::isPluginActive()) {
+            // Pages with "page_noindex" also stay out of Yoast's page sitemap.
+            add_filter('wpseo_exclude_from_sitemap_by_post_ids', function ($excluded): array {
+                $ids = get_posts([
+                    'post_type' => 'page',
+                    'post_status' => 'publish',
+                    'meta_key' => 'page_noindex',
+                    'meta_value' => '1',
+                    'fields' => 'ids',
+                    'posts_per_page' => -1,
+                    'no_found_rows' => true,
+                ]);
+
+                return array_values(array_unique(array_merge( (array) $excluded, array_map('intval', $ids))));
+            });
+
             add_filter('wpseo_robots', function (string $robots): string {
                 $overridden = $this->applyRobotsOverrides(['index' => true]);
 
@@ -365,6 +381,12 @@ class SeoServiceProvider extends ServiceProvider
         ) {
             $robots['noindex'] = true;
             $robots['nofollow'] = true;
+        }
+
+        // Campaign pages: the page setting "page_noindex" (PageSettings) keeps the
+        // page out of search results; links on it stay followable.
+        if (is_singular() && $queriedId > 0 && (string) get_post_meta($queriedId, 'page_noindex', true) === '1') {
+            $robots['noindex'] = true;
         }
 
         return $robots;

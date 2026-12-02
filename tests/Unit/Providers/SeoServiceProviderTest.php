@@ -72,6 +72,36 @@ final class SeoServiceProviderTest extends TestCase
         $this->assertTrue($robots['nofollow']);
     }
 
+    public function testPageWithNoindexSettingGetsNoindexButStaysFollowable(): void
+    {
+        $GLOBALS['wp_mock_posts_by_id'][55] = ['post_type' => 'page', 'post_status' => 'publish'];
+        $GLOBALS['wp_mock_post_meta'][55]['_wp_page_template'] = 'page.blade.php';
+        $GLOBALS['wp_mock_post_meta'][55]['page_noindex'] = '1';
+        $GLOBALS['wp_mock_queried_object_id'] = 55;
+        $GLOBALS['wp_mock_is_singular'] = true;
+
+        $this->provider->boot();
+
+        $robots = apply_filters('wp_robots', ['index' => true]);
+
+        $this->assertTrue($robots['noindex']);
+        $this->assertArrayNotHasKey('nofollow', $robots);
+    }
+
+    public function testPageWithoutNoindexSettingStaysIndexable(): void
+    {
+        $GLOBALS['wp_mock_posts_by_id'][56] = ['post_type' => 'page', 'post_status' => 'publish'];
+        $GLOBALS['wp_mock_post_meta'][56]['page_noindex'] = '0';
+        $GLOBALS['wp_mock_queried_object_id'] = 56;
+        $GLOBALS['wp_mock_is_singular'] = true;
+
+        $this->provider->boot();
+
+        $robots = apply_filters('wp_robots', ['index' => true]);
+
+        $this->assertArrayNotHasKey('noindex', $robots);
+    }
+
     /**
      * The '_wp_page_template' postmeta check is the sole decision: a page
      * whose template is not the styleguide template must resolve to

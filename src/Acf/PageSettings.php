@@ -39,6 +39,13 @@ final class PageSettings
                     ),
                     $landingPageCondition,
                 ),
+                FieldDefinitions::trueFalseField(
+                    'field_page_noindex',
+                    __('Nicht indexieren (noindex)', 'wp-starter'),
+                    'page_noindex',
+                    false,
+                    __('Setzt robots noindex und nimmt die Seite aus der Sitemap. Für Kampagnenseiten.', 'wp-starter'),
+                ),
                 array_merge(
                     FieldDefinitions::trueFalseField(
                         'field_page_reduced_footer',
