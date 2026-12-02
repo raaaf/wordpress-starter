@@ -4372,7 +4372,7 @@ html {
 
 .video-dialog::backdrop {
   opacity: 0;
-  background: color-mix(in srgb, var(--color-gray-900) 85%, transparent);
+  background: var(--bg-overlay);
 }
 
 .video-dialog[open] {
