@@ -64,7 +64,7 @@
     <aside class="legal-notice bg-surface-tertiary border-t border-line" aria-labelledby="legal-notice-title">
         <div class="max-w-[var(--container-max)] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
             <div class="legal-notice__title text-overline flex items-center gap-2.5 mb-3 text-content" id="legal-notice-title">
-                <x-icon name="info" class="h-[18px] w-[18px]" />
+                <x-icon name="info" class="h-[22px] w-[22px]" />
                 {{ __('Wichtiger Hinweis', 'wp-starter') }}
             </div>
             <div class="legal-notice__body">@kses($legalNotice)</div>
