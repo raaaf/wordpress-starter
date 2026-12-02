@@ -2421,9 +2421,9 @@ class FieldDefinitions
                 "field_{$prefix}_content",
                 __('Inhalt', 'wp-starter'),
                 'content',
-                true,
+                false,
                 null,
-                __('Der Textinhalt dieser Sektion.', 'wp-starter'),
+                __('Der Textinhalt dieser Sektion. Optional, z. B. für eine reine Überschrift.', 'wp-starter'),
             ),
             ...self::displaySettingsFields($prefix),
         ];

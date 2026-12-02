@@ -21,8 +21,10 @@
 @if($chip || $headline || $description || $content)
 <x-section :anchor="$sectionAnchor" :spacing="$sectionSpacing ?? null" :width="$sectionWidth ?? null" :background="$background" class="one-column">
     <x-section-header :chip="$chip" :headline="$headline" :description="$description" :alignment="$alignment" :class="$spalte" />
+    @if($content)
     <div class="{{ $spalte }}">
         <x-prose>@kses($content)</x-prose>
     </div>
+    @endif
 </x-section>
 @endif
