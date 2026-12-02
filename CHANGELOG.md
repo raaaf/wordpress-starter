@@ -1,3 +1,16 @@
+# [2.56.0](https://github.com/raaaf/wordpress-starter/compare/v2.55.4...v2.56.0) (2026-12-02)
+
+### Bug Fixes
+
+- **acf:** make one-column text optional for heading-only sections ([1e39d11](https://github.com/raaaf/wordpress-starter/commit/1e39d115a8c05b25ebdd4a0507b35109ee057f7d))
+- **css:** use the overlay token for the video dialog backdrop ([4904e81](https://github.com/raaaf/wordpress-starter/commit/4904e811feecc3d084797c18807cffc911af998c))
+
+### Features
+
+- add per-page legal notice with global fallback ([d098011](https://github.com/raaaf/wordpress-starter/commit/d098011cd93dafd16797de23a45fffacaf981cd1))
+- open video file links in a lightbox dialog ([0d48044](https://github.com/raaaf/wordpress-starter/commit/0d4804479390d592f4cff422f2d3ccdc3a332835))
+- **seo:** add per-page noindex with sitemap exclusion ([5326e25](https://github.com/raaaf/wordpress-starter/commit/5326e25ee5b06a91484a6df8f985d4bc4d701335))
+
 ## [2.55.4](https://github.com/raaaf/wordpress-starter/compare/v2.55.3...v2.55.4) (2026-12-01)
 
 ### Bug Fixes
