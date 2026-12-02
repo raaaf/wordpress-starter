@@ -1,3 +1,9 @@
+## [2.56.2](https://github.com/raaaf/wordpress-starter/compare/v2.56.1...v2.56.2) (2026-12-02)
+
+### Bug Fixes
+
+- enlarge legal notice heading and icon ([2d92cec](https://github.com/raaaf/wordpress-starter/commit/2d92ceced317725f15e39b25776dae1415ef1e6d))
+
 ## [2.56.1](https://github.com/raaaf/wordpress-starter/compare/v2.56.0...v2.56.1) (2026-12-02)
 
 ### Bug Fixes
