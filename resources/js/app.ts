@@ -14,6 +14,7 @@ import {
   transitionColorScheme,
 } from './motion';
 import { createTokenPlaygroundComponent } from './token-playground';
+import { initVideoLightbox } from './video-lightbox';
 
 // Declare localized strings from WordPress (object name is fixed as 'themeStrings' for all themes)
 declare const themeStrings:
@@ -821,5 +822,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   initColumnHeadingAlignment();
   initRybbitTracking();
   initCf7SpamTrapTokens();
+  initVideoLightbox();
   await initGalleryZoom();
 });

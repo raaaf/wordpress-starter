@@ -83,7 +83,7 @@
    @if(!$disabled) target="{{ esc_attr($normalizedTarget) }}" @endif
    @if($normalizedTarget === '_blank' && !$disabled) rel="noopener noreferrer" @endif
    @if($disabled) aria-disabled="true" @endif
-   @if($linkAriaLabel) aria-label="{{ esc_attr($linkAriaLabel) }}" @endif
+   @if($linkAriaLabel) aria-label="{{ esc_attr($linkAriaLabel) }}" @if($linkAriaLabel !== $ariaLabel) data-new-tab-hint-label="{{ esc_attr($ariaLabel) }}" @endif @endif
    {{-- Merged (not printed as a plain trailing class="..." attribute): a
         caller-supplied class in the bag would otherwise render as an earlier
         duplicate "class" attribute, and browsers keep only the first one,
@@ -111,6 +111,6 @@
     @endif
 
     @if($normalizedTarget === '_blank' && !$ariaLabel)
-        <span class="sr-only"> {{ __('(öffnet in neuem Tab)', 'wp-starter') }}</span>
+        <span class="sr-only" data-new-tab-hint> {{ __('(öffnet in neuem Tab)', 'wp-starter') }}</span>
     @endif
 </{{ $disabled ? 'span' : 'a' }}>

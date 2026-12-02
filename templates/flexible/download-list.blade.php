@@ -52,7 +52,7 @@
                                             <span class="block mt-1 text-sm text-content-secondary">{{ $item['note'] }}</span>
                                         @endif
                                         @if($isExternal)
-                                            <span class="sr-only">{{ __('(öffnet in neuem Tab)', 'wp-starter') }}</span>
+                                            <span class="sr-only" data-new-tab-hint>{{ __('(öffnet in neuem Tab)', 'wp-starter') }}</span>
                                         @endif
                                     </a>
                                 @else

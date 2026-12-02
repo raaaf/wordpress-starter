@@ -1151,7 +1151,13 @@ html {
 /* Horizontal edge fade for a clipped track (logo slider): the content fades out
    at both sides instead of a surface-coloured overlay. */
 .edge-fade-x {
-  mask-image: linear-gradient(to right, transparent 0, black 4rem, black calc(100% - 4rem), transparent 100%);
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 4rem,
+    black calc(100% - 4rem),
+    transparent 100%
+  );
 }
 
 /* Jump menu panel: the scrollbar is hidden, so fade the edge that has more content.
@@ -4345,4 +4351,94 @@ html {
     transform: none;
     transition: none;
   }
+}
+
+/* Video lightbox: fade + scale from 0.96, backdrop on the same curve. Enter
+   250ms, exit 180ms. display/overlay transition discretely so the close
+   animates too; browsers without allow-discrete close instantly. */
+.video-dialog,
+.video-dialog::backdrop {
+  transition:
+    opacity 180ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 180ms cubic-bezier(0.32, 0.72, 0, 1),
+    display 180ms allow-discrete,
+    overlay 180ms allow-discrete;
+}
+
+.video-dialog {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.video-dialog::backdrop {
+  opacity: 0;
+  background: color-mix(in srgb, var(--color-gray-900) 85%, transparent);
+}
+
+.video-dialog[open] {
+  opacity: 1;
+  transform: scale(1);
+  transition-duration: 250ms;
+}
+
+.video-dialog[open]::backdrop {
+  opacity: 1;
+  transition-duration: 250ms;
+}
+
+@starting-style {
+  .video-dialog[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  .video-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-dialog,
+  .video-dialog::backdrop {
+    transition: none;
+  }
+}
+
+/* Legal notice above the footer. Footnotes are 14px at the least. */
+.legal-notice__body {
+  max-width: 62.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.legal-notice__body p + p {
+  margin-top: 1rem;
+}
+
+.legal-notice__body ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--border-strong);
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.legal-notice__body ol li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.legal-notice__body ol sup {
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-primary);
 }

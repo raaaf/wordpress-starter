@@ -212,14 +212,14 @@
         <a href="{{ esc_url($url) }}"
            target="{{ esc_attr($normalizedTarget) }}"
            @if($normalizedTarget === '_blank') rel="noopener noreferrer" @endif
-           @if($linkAriaLabel !== null) aria-label="{{ esc_attr($linkAriaLabel) }}" @endif
+           @if($linkAriaLabel !== null) aria-label="{{ esc_attr($linkAriaLabel) }}" @if($callerAriaLabel !== null && $normalizedTarget === '_blank') data-new-tab-hint-label="{{ esc_attr($callerAriaLabel) }}" @endif @endif
            {!! $analyticsAttrs !!}
            {{ $attributes->only($allowedAttrs)->merge(['class' => $linkClasses]) }}
            {{ $attributes->whereStartsWith($allowedPrefixes)->except('aria-label') }}>
             {{ $title }}
             {{ $slot ?? '' }}
             @if($normalizedTarget === '_blank' && $callerAriaLabel === null)
-                <span class="sr-only"> {{ __('(öffnet in neuem Tab)', 'wp-starter') }}</span>
+                <span class="sr-only" data-new-tab-hint> {{ __('(öffnet in neuem Tab)', 'wp-starter') }}</span>
             @endif
         </a>
     @endif

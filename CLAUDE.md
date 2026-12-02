@@ -242,4 +242,7 @@ RateLimiter::enforce('my_action', 10, 60);
 - Plugins managed via Composer (`wpackagist-plugin/*`)
 - SVG uploads sanitized via `enshrined/svg-sanitize`
 - AJAX handlers protected by rate limiting
+- Links to video files (.mp4, .webm, .m4v, .mov) open in the `<dialog>` from `templates/partials/video-dialog.blade.php` (`resources/js/video-lightbox.ts`, tests next to it); without JS they open the file. Components that render the sr-only new-tab hint mark it `data-new-tab-hint` (and `data-new-tab-hint-label` on the anchor when the hint sits in the aria-label) so the script can strip it.
+- Page settings (`src/Acf/PageSettings.php`): `page_noindex` (robots noindex plus Yoast sitemap exclusion, `SeoServiceProvider`) and `page_legal_notice` (replaces the global `legal_notice` option via `PageSettings::legalNotice()`, rendered above the footer in `footer-menu.blade.php`)
+- `one_column`: the text field is optional (heading-only sections); the template renders no empty prose wrapper (`OneColumnContentOptionalTest`)
 - See `docs/` for detailed documentation
