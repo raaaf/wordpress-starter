@@ -37,6 +37,9 @@
     // Get social links
     $socialLinks = \WordpressStarter\Acf\Fields::option('social_links', []);
 
+    // Legal notice above the footer: the page's own text, else the global one.
+    $legalNotice = \WordpressStarter\Acf\PageSettings::legalNotice();
+
     // Replace {year} placeholder
     $copyrightText = str_replace('{year}', wp_date('Y'), $copyrightText);
 
@@ -56,6 +59,18 @@
         default => 'md:grid-cols-2 lg:grid-cols-4',
     };
 @endphp
+
+@if($legalNotice)
+    <aside class="legal-notice bg-surface-tertiary border-t border-line" aria-labelledby="legal-notice-title">
+        <div class="max-w-[var(--container-max)] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
+            <div class="legal-notice__title text-overline flex items-center gap-2.5 mb-3 text-content" id="legal-notice-title">
+                <x-icon name="info" class="h-[18px] w-[18px]" />
+                {{ __('Wichtiger Hinweis', 'wp-starter') }}
+            </div>
+            <div class="legal-notice__body">@kses($legalNotice)</div>
+        </div>
+    </aside>
+@endif
 
 @if($isSimple)
 {{-- Simple footer: two rows on desktop (brand and contact; copyright and legal links), stacked on mobile. --}}

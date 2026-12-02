@@ -515,6 +515,14 @@ class Options
                     null,
                     __('Optionaler Text im Footer (z.B. Firmenbeschreibung).', 'wp-starter'),
                 ),
+                FieldDefinitions::wysiwygField(
+                    'field_options_footer_legal_notice',
+                    __('Pflichthinweis (global)', 'wp-starter'),
+                    'legal_notice',
+                    false,
+                    null,
+                    __('Hinweis über dem Footer auf jeder Seite, sofern die Seite keinen eigenen hat. Fußnoten als nummerierte Liste mit hochgestellter Ziffer.', 'wp-starter'),
+                ),
 
                 // === Spalte 2: Navigation ===
                 [
