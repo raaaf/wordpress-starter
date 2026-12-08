@@ -1,3 +1,9 @@
+## [2.56.3](https://github.com/raaaf/wordpress-starter/compare/v2.56.2...v2.56.3) (2026-12-08)
+
+### Bug Fixes
+
+- **deps:** patch minimatch security advisories ([f617ed5](https://github.com/raaaf/wordpress-starter/commit/f617ed5c7dcdcb32ff62bb4483803e372b3730a0))
+
 ## [2.56.2](https://github.com/raaaf/wordpress-starter/compare/v2.56.1...v2.56.2) (2026-12-02)
 
 ### Bug Fixes
