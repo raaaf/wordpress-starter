@@ -1,3 +1,9 @@
+## [2.56.4](https://github.com/raaaf/wordpress-starter/compare/v2.56.3...v2.56.4) (2026-12-09)
+
+### Bug Fixes
+
+- **update:** install only the release zip, never the source zipball ([43bfa40](https://github.com/raaaf/wordpress-starter/commit/43bfa40c3ad06fbd6e8abb4737f41172624b5d0b))
+
 ## [2.56.3](https://github.com/raaaf/wordpress-starter/compare/v2.56.2...v2.56.3) (2026-12-08)
 
 ### Bug Fixes
