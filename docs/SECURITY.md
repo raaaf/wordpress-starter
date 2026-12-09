@@ -345,7 +345,8 @@ These files should not be web-accessible:
 ## Update Integrity
 
 Theme updates come through `ThemeUpdateProvider` (`src/Providers/ThemeUpdateProvider.php`)
-via plugin-update-checker from GitHub releases. Before installation,
+via plugin-update-checker from GitHub releases. Only the release zip is ever installed, never the source zipball;
+a release without the zip shows no installable package. Before installation,
 `ThemeUpdateProvider::verifyPackageChecksum()` hooks into the WordPress core filter
 `upgrader_pre_download`, downloads the zip itself and checks two release assets plus the
 packaged version. All three are mandatory; a missing or wrong one aborts the installation with a `WP_Error` and

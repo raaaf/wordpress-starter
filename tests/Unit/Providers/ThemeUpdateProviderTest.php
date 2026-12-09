@@ -365,4 +365,17 @@ final class ThemeUpdateProviderTest extends TestCase
 
         $this->assertFalse($result);
     }
+
+    public function testOnlyLatestReleaseDropsTagAndBranchStrategies(): void
+    {
+        $noop = static fn () => null;
+
+        $result = ThemeUpdateProvider::onlyLatestRelease([
+            'latest_release' => $noop,
+            'latest_tag' => $noop,
+            'branch' => $noop,
+        ]);
+
+        $this->assertSame(['latest_release'], array_keys($result));
+    }
 }

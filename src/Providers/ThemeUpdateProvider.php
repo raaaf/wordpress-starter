@@ -98,8 +98,27 @@ final class ThemeUpdateProvider extends ServiceProvider
         // die abstrakte Basis zurueck, also kennt weder PHPStan noch die
         // Laufzeit die Methode bei einem anderen Backend als GitHub.
         if (method_exists($api, 'enableReleaseAssets')) {
-            $api->enableReleaseAssets();
+            // Only ZIP assets, never the .zip.sha256 file. REQUIRE_RELEASE_ASSETS
+            // alone is not enough, see onlyLatestRelease().
+            $api->enableReleaseAssets('/\.zip$/i', $api::REQUIRE_RELEASE_ASSETS);
         }
+
+        $updateChecker->addFilter('vcs_update_detection_strategies', [self::class, 'onlyLatestRelease']);
+    }
+
+    /**
+     * Keep only the latest-release strategy.
+     *
+     * Without a release zip asset, the checker would fall through to the
+     * latest_tag and branch strategies, which install the GitHub source
+     * zipball (no built dist/), so the site would lose its CSS and JS.
+     *
+     * @param array<string, callable> $strategies
+     * @return array<string, callable>
+     */
+    public static function onlyLatestRelease(array $strategies): array
+    {
+        return array_intersect_key($strategies, ['latest_release' => true]);
     }
 
     /**
