@@ -2,48 +2,9 @@
 
 Rules for the ACF layer: Flexible Content layouts, field definitions, theme options.
 
-## ACF Flexible Content
-
-All pages use Flexible Content as the primary content builder. 39 layouts in `templates/flexible/`.
-
-### Layout Categories (ACF Extended)
-
-| Category         | Layouts                                                                                                                                                                           |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Header           | hero                                                                                                                                                                              |
-| Layout           | one-column, one-column-image, two-columns, three-columns, four-columns, one-third-two-thirds, two-thirds-one-third, two-columns-images, three-columns-images, four-columns-images |
-| Inhalte          | accordion, tabs, jump-menu, cta, button, alert, quote                                                                                                                             |
-| Medien           | image, video, gallery, before-after                                                                                                                                               |
-| Interaktiv       | testimonials, cards, stats, timeline, team, pricing-table, events                                                                                                                 |
-| Formulare        | contact-form, map, newsletter                                                                                                                                                     |
-| Beiträge         | posts, table                                                                                                                                                                      |
-| Interner Bereich | member-downloads, download-list                                                                                                                                                   |
-| Sonstiges        | divider, logo-slider, embed                                                                                                                                                       |
-
 ### Field Tabs
 
-`FlexibleContent::withTabs()` splits every layout's fields into two tabs,
-**Inhalt** and **Darstellung**, at registration time. The split point is the
-first field named `background_color`, `section_spacing`, `section_width` or
-`section_anchor` or `show_in_jump_menu` (`FlexibleContent::DISPLAY_FIELDS`); everything from there on
-is display.
-
-The rule lives in one place instead of in ~30 field builders. Field order and
-field names are untouched, only two markers are inserted.
-
-Skipped, on purpose:
-
-- Layouts that already group themselves with their own tabs or accordions
-  (hero, posts, map, contact-form, the three `*-columns-images`). Hero,
-  contact-form, map and posts name their display tab "Darstellung" too and
-  carry their own Inhalt tab; contact-form and map add one extra leading
-  tab ("Formular", "Karte"), posts has a middle "Anzeige" tab between Inhalt
-  and Darstellung, hero has none. The three
-  `*-columns-images` layouts use accordions and have no Darstellung tab.
-- Layouts with fewer than three fields on the content side, where a tab would
-  sit above a single control (divider).
-- Layouts without a display tail at all, so there is nothing to separate (in
-  some themes cta and button).
+`FlexibleContent::withTabs()` adds the **Inhalt** and **Darstellung** tabs to every layout at registration, split at the first `DISPLAY_FIELDS` field: do not add these two per field builder, and keep display fields last. Layouts with their own tabs or accordions, fewer than three content fields or no display tail are skipped on purpose (docblock on `withTabs()`).
 
 ### Nested modules in tabs
 
@@ -53,75 +14,21 @@ Skipped, on purpose:
 - The per-tab text field is gone. `Services/TabsContentMigration` moves legacy tab text once into a leading `one_column` module (on `init`, behind an option lock, flag option `*_tabs_content_migrated`).
 - Both flexible fields use ACFE async layouts (`acfe_flexible_async`), and the member_downloads visibility filter covers both.
 
-### Background Colors
-
-All layouts support: `primary`, `secondary`, `tertiary`, `brand`, `brand-subtle`, `inverse`
-
-## ACF Extended Features
-
-ACF Extended (FREE) enhances the editing experience:
-
-- **Modal Selection** - Choose layouts in visual grid modal
-- **Modal Edit** - Edit layouts in large modal
-- **Copy/Paste** - Copy layouts between pages
-- **Layout Categories** - Organized layout picker
-- **Layout Thumbnails** - Visual previews in `resources/images/layouts/` (all 39 layouts; download-list reuses the member-downloads preview), wired via `acfe_flexible_thumbnail`, generated by `scripts/generate-layout-thumbnails.php`
-
-Configuration in `src/Acf/AcfExtended.php`.
-
 ## ACF Field Definitions
 
-Single source of truth in `src/Acf/FieldDefinitions.php`:
-
-```php
-use WordpressStarter\Acf\FieldDefinitions;
-
-FieldDefinitions::textField('key', 'Label', 'name', $required);
-FieldDefinitions::wysiwygField('key', 'Label', 'name');
-FieldDefinitions::imageField('key', 'Label', 'name');
-FieldDefinitions::linkField('key', 'Label', 'name');
-FieldDefinitions::backgroundColorField('prefix');
-FieldDefinitions::repeaterField('key', 'Label', 'name', $subFields);
-```
+Field definitions live in `src/Acf/FieldDefinitions.php` (single source of truth); build fields with its factory methods.
 
 ## Theme Options
 
-Available under "Theme-Einstellungen" in admin (`src/Acf/Options.php`):
+Theme options live in `src/Acf/Options.php` ("Theme-Einstellungen" in admin).
 
-| Sub page         | Content                                                                                               | Capability           |
-| ---------------- | ----------------------------------------------------------------------------------------------------- | -------------------- |
-| Allgemein        | Logo, Favicon, contact info                                                                           | `edit_theme_options` |
-| Blog             | Blog listing settings                                                                                 | `edit_theme_options` |
-| Header           | Sticky header, CTA button                                                                             | `edit_theme_options` |
-| Footer           | Footer text, copyright, alert bar (Hinweisleiste)                                                     | `edit_theme_options` |
-| Social Media     | Social links repeater                                                                                 | `edit_theme_options` |
-| Interner Bereich | Member-area auth mode, shared password for protected downloads (conditional on `member_area.enabled`) | `manage_options`     |
-| Analytics        | Rybbit Analytics (DSGVO-konform, via Plugin)                                                          | `manage_options`     |
-| Werkzeuge        | Maintenance tools                                                                                     | `manage_options`     |
-| Design Tokens    | Design token overrides                                                                                | `manage_options`     |
-
-Administrators can reach all nine sub pages. Editors reach none of them by default: WordPress grants `edit_theme_options` and `manage_options` to Administrators only. If Editors should manage the five content pages (Allgemein, Blog, Header, Footer, Social Media), switching those to `edit_pages` is a product decision, not a default.
+Administrators can reach all sub pages. Editors reach none of them by default: WordPress grants `edit_theme_options` and `manage_options` to Administrators only. If Editors should manage the five content pages (Allgemein, Blog, Header, Footer, Social Media), switching those to `edit_pages` is a product decision, not a default.
 
 ## Adding New Layouts
 
-1. Add layout method in `src/Acf/FlexibleContent.php`:
-
-```php
-private static function myNewLayout(): array
-{
-    return [
-        'key' => 'layout_my_new',
-        'name' => 'my_new',
-        'label' => 'Mein neues Layout',
-        'display' => 'block',
-        'sub_fields' => FieldDefinitions::myNewFields('flex_my_new'),
-        'acfe_flexible_category' => self::getCategories()['content'],
-    ];
-}
-```
-
+1. Add a layout method in `src/Acf/FlexibleContent.php`, following an existing one (`key` `layout_<name>`, `acfe_flexible_category`)
 2. Add field definitions in `src/Acf/FieldDefinitions.php`
-
 3. Create template `templates/flexible/{name-with-hyphens}.blade.php` (underscores in the layout name become hyphens, so `my_new` is `my-new.blade.php`; a mismatched filename is skipped silently by `@includeIf`)
+4. Register the layout in the `getLayouts()` array
 
-4. Register layout in `getLayouts()` array
+Layout thumbnails live in `resources/images/layouts/` (download-list reuses the member-downloads preview), wired via `acfe_flexible_thumbnail`, generated by `scripts/generate-layout-thumbnails.php`.

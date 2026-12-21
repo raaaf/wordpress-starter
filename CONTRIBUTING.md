@@ -117,7 +117,7 @@ git push -u origin feature/team-block
 
 ## Neue Blöcke hinzufügen
 
-Siehe [CLAUDE.md](CLAUDE.md#adding-new-layouts) für eine vollständige Anleitung.
+Siehe [src/Acf/CLAUDE.md](src/Acf/CLAUDE.md#adding-new-layouts) für eine vollständige Anleitung.
 
 Checkliste:
 

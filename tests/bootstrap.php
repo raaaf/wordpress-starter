@@ -1032,7 +1032,7 @@ if (!function_exists('wp_kses_post')) {
      * does not carry `<form>` in the base post allowlist either; it and its
      * form-control tags only appear here through the `wp_kses_allowed_html`
      * filter added by AcfServiceProvider::allowFormControlTags() for `<form
-     * action>` support in post content (see docs/CLAUDE.md "Audit Context").
+     * action>` support in post content (see src/Providers/CLAUDE.md "Audit Context").
      */
     function wp_kses_post(?string $content): string
     {

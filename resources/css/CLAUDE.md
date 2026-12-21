@@ -13,12 +13,3 @@ Generated into `resources/css/tokens.css` from `config/design-tokens/*.tokens.js
 npm run tokens        # Generate CSS
 npm run tokens:watch  # Watch mode
 ```
-
-**Semantic tokens:** `--bg-*`, `--text-*`, `--border-*`, `--icon-*`
-
-Usage:
-
-```css
-background: var(--bg-primary);
-color: var(--text-primary);
-```

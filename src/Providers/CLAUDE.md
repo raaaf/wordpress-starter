@@ -4,27 +4,7 @@ Rules for the service providers: Blade directives and escaping, logging, ACF san
 
 ## Blade Directives
 
-**ACF Fields:**
-
-- `@field('name')` - Escaped field
-- `@fieldRaw('name')` - HTML field (wp_kses_post)
-- `@option('name')` - Theme option (cached)
-- `@optionRaw('name')` - HTML option
-
-**Conditionals:**
-
-- `@hasfield('name')...@endhasfield`
-- `@repeater('name')...@endrepeater`
-
-**Flexible Content:**
-
-- `@flexible('field_name')...@endflexible`
-- `@layout('layout_name')...@endlayout`
-
-**Groups:**
-
-- `@group('name')...@endgroup` - Conditional block around an ACF group field
-- `@kses(...)` - Sanitize HTML via `wp_kses_post()`
+`@field` and `@option` escape, `@fieldRaw` and `@optionRaw` output HTML through `wp_kses_post`. For WYSIWYG output use `@kses($value)` (`wp_kses_post`, then `ContentImages`, then `wp_filter_content_tags`) instead of `@fieldRaw` or raw `wp_kses_post`, so images keep their responsive attributes.
 
 **Escaping (`{{ }}`):**
 
@@ -32,15 +12,7 @@ Rules for the service providers: Blade directives and escaping, logging, ACF san
 
 ## Logging
 
-Use `LogServiceProvider` for structured logging (writes to `wp-content/debug.log`):
-
-```php
-use WordpressStarter\Providers\LogServiceProvider;
-
-LogServiceProvider::info('User logged in', ['user_id' => $userId]);
-LogServiceProvider::error('Payment failed', ['order_id' => $orderId]);
-LogServiceProvider::exception($e);
-```
+Structured logging goes through `LogServiceProvider` (`info`, `error`, `exception`), written to `wp-content/debug.log`.
 
 ## Audit Context
 
